@@ -32,6 +32,9 @@ let f: unknown = "hello";
 const sum = number + number2;
 
 // Functions
+
+// typecript no puede inferir los parametros de funciones, solo en casos especiales
+
 function saludar(name: string) {
    console.log(`Hello ${name}`);
 }
@@ -66,11 +69,103 @@ function hablar2({ name, age }: { name: string; age: number }): number {
    return age;
 }
 
-// Funciones como parámetros
-const sayHiFromFunction = (fn) => {
+// Tipar funciones como parámetros
+const sayHiFromFunction = (fn: (name: string) => void) => {
    return fn("Miguel");
 };
 
-sayHiFromFunction((name) => {
+sayHiFromFunction((name: string) => {
    console.log(`Hello ${name}`);
 });
+
+// Tipo 'void': se utiliza para indicar que no interesa el retorno de la función, se ignora.
+// Se utiliza para tipar funciones que no devuelven nada
+
+// Tipar arrow functions
+
+// 1ra forma
+const sumar = (a: number, b: number): number => {
+   return a + b;
+};
+
+// 2da forma
+const restar: (a: number, b: number) => number = (a, b) => {
+   return a - b;
+};
+
+// Tipo de retorn 'never': se utiliza para indicar que una función nunca va a devolver nada.
+
+// Inferencia de parámetros en funciones anónimas según el contexto
+const avengers = ["Hulk", "Iron Man", "Spider Man"];
+
+avengers.forEach((avenger) => {
+   // Acá typescript puede inferir el tipo de 'avenger'
+   console.log(avenger.toLocaleUpperCase);
+});
+
+// Objetos
+// let hero = {
+//    name: 'thor',
+//    age: 1500
+// }
+
+// function createHero(name: string, age: number) {
+//    return {
+//       name,
+//       age
+//    }
+// }
+
+// let thor = createHero('Thor', 1500);
+
+// type Alias
+// La creación de tipos siempre se nombran en PascalCase
+// type Hero = {
+//    name: string;
+//    age: number;
+// };
+
+// let hero: Hero = {
+//    name: "thor",
+//    age: 1500,
+// };
+
+// function createHero(hero: Hero): Hero {
+//    const { name, age } = hero;
+
+//    return {
+//       name,
+//       age
+//    }
+// }
+
+// let thor = createHero({name: 'Thor', age: 1500});
+
+// Optional properties
+// Permiten especificar si una propiedad es opcional
+type Hero = {
+   // readonly se utiliza para especificar que una propiedad solo es de lectura
+   readonly id?: `${string}-${string}-${string}-${string}-${string}`;
+   name: string;
+   age: number;
+   isActive?: boolean; //* Propiedad opcional
+};
+
+let hero: Hero = {
+   name: "thor",
+   age: 1500,
+};
+
+function createHero(hero: Hero): Hero {
+   const { name, age } = hero;
+
+   return {
+      id: crypto.randomUUID(),
+      name,
+      age,
+      isActive: true,
+   };
+}
+
+let thor = createHero({ name: "Thor", age: 1500 });
+console.log(thor.isActive); // -> true
