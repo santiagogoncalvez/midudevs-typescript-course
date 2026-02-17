@@ -143,29 +143,182 @@ avengers.forEach((avenger) => {
 
 // Optional properties
 // Permiten especificar si una propiedad es opcional
-type Hero = {
-   // readonly se utiliza para especificar que una propiedad solo es de lectura
-   readonly id?: `${string}-${string}-${string}-${string}-${string}`;
-   name: string;
-   age: number;
-   isActive?: boolean; //* Propiedad opcional
-};
+// type HeroId = `${string}-${string}-${string}-${string}-${string}`;
 
-let hero: Hero = {
-   name: "thor",
-   age: 1500,
-};
+// type Hero = {
+//    // readonly se utiliza para especificar que una propiedad solo es de lectura
+//    readonly id?: HeroId;
+//    name: string;
+//    age: number;
+//    isActive?: boolean; //* Propiedad opcional
+// };
 
-function createHero(hero: Hero): Hero {
-   const { name, age } = hero;
+// let hero: Hero = {
+//    name: "thor",
+//    age: 1500,
+// };
 
-   return {
-      id: crypto.randomUUID(),
-      name,
-      age,
-      isActive: true,
-   };
-}
+// function createHero(hero: Hero): Hero {
+//    const { name, age } = hero;
 
-let thor = createHero({ name: "Thor", age: 1500 });
-console.log(thor.isActive); // -> true
+//    return {
+//       id: crypto.randomUUID(),
+//       name,
+//       age,
+//       isActive: true,
+//    };
+// }
+
+// let thor = createHero({ name: "Thor", age: 1500 });
+//console.log(thor.isActive); // -> true
+
+// Union types
+
+// type HeroId = `${string}-${string}-${string}-${string}-${string}`;
+// type HeroPowerScale = 'local' | 'planetary' | 'galactic'
+
+// type Hero = {
+//    // readonly se utiliza para especificar que una propiedad solo es de lectura
+//    readonly id?: HeroId;
+//    name: string;
+//    age: number;
+//    isActive?: boolean; //* Propiedad opcional
+//    powerScale?: HeroPowerScale;
+// };
+
+// let hero: Hero = {
+//    name: "thor",
+//    age: 1500,
+// };
+
+// function createHero(hero: Hero): Hero {
+//    const { name, age } = hero;
+
+//    return {
+//       id: crypto.randomUUID(),
+//       name,
+//       age,
+//       isActive: true,
+//    };
+// }
+
+// let thor = createHero({ name: "Thor", age: 1500 });
+
+// Intersection types
+
+// type HeroId = `${string}-${string}-${string}-${string}-${string}`;
+// type HeroPowerScale = 'local' | 'planetary' | 'galactic'
+
+// type HeroBasicInfo = {
+//    name: string;
+//    age: number;
+// };
+
+// type HeroProperties = {
+//    // readonly se utiliza para especificar que una propiedad solo es de lectura
+//    readonly id?: HeroId;
+//    name: string;
+//    age: number;
+//    isActive?: boolean; //* Propiedad opcional
+//    powerScale?: HeroPowerScale;
+// };
+
+// type Hero = HeroBasicInfo & HeroProperties;
+
+// let hero: Hero = {
+//    name: "thor",
+//    age: 1500,
+// };
+
+// function createHero(input: HeroBasicInfo): Hero {
+//    const { name, age } = input;
+
+//    return {
+//       id: crypto.randomUUID(),
+//       name,
+//       age,
+//       isActive: true,
+//    };
+// }
+
+// let thor = createHero({ name: "Thor", age: 1500 });
+
+// Type indexing
+// type HeroProperties = {
+//    isActive: boolean;
+//    adress: {
+//       planet: string;
+//       city: string;
+//    }
+// }
+
+// const AdressHero: HeroProperties['adress'] = {
+//    planet: 'earth',
+//    city: 'madrid'
+// }
+
+// Type from value
+
+// const address = {
+//    planet: "earth",
+//    city: "madrid",
+// };
+
+// type Address = typeof address;
+
+// const addressTwitch: Address = {
+//    planet: "earth",
+//    city: "madrid",
+// };
+
+// Type from function return
+
+// function createAddress() {
+//    return {
+//       planet: "earth",
+//       city: "madrid",
+//    };
+// }
+
+// type Address = ReturnType<typeof createAddress>;
+
+// Arrays
+
+// const languages: string[] = [];
+
+// const numbers: Array<number> = [];
+
+// languages.push('javascript');
+// numbers.push(2);
+
+// const arr: (string | number)[] = [];
+// const arr2: Array<string | number> = [];
+
+// type HeroBasicInfo = {
+//    name: string;
+//    age: number;
+// };
+
+// const heros: HeroBasicInfo[] = [];
+
+/*
+   ['X', 'O', 'X'] // <- string
+   ['X', 'O', 'X'] // <- string
+   ['X', 'O', 'X'] // <- string
+
+*/
+
+type CellValue = "X" | "O" | "";
+
+// Tuplas: es un array que tiene un límite fijado de longitud
+type GamBoard = [
+   [CellValue, CellValue, CellValue],
+   [CellValue, CellValue, CellValue],
+   [CellValue, CellValue, CellValue],
+];
+
+const gameBoard: CellValue[][] = [
+   ["X", "O", "X"],
+   ["X", "O", "X"],
+   ["X", "O", "X"],
+];
